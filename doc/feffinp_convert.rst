@@ -5,25 +5,19 @@
 `feffinp_convert`
 =========================================
 
-: Converting Feff.inp
-This script is to allow users who are working in one Feff version to
-regenerate the database in another Feff version. The covered Feff
-versions are FEFF6L, FEFF8.5L, FEFF9, and FEFF10.  The script lives in
-``feff_version_converter_script/feff_convert.py`` and will only
-rewrite FEFF input files rather than running FEFF itself, which
-requires a license for FEFF9 and FEFF10.  The script itself was
-written by Claude but a human checked that it gave the expected
-outputs.
+The `feffinp_convert` script allows users to convert a FefF input file
+for one version of Feff to an input file for another Feff version. The
+covered Feff versions are FEFF6L, FEFF8.5L, FEFF9, and FEFF10.  This
+script is installed with `feffdb`.  The script was written with help
+from Claude, and checked that it gave the expected outputs.
 
 
 
 A worked example (fcc Cu, Feff8.5L --> Feff6L)
 -----------------------------------------------
-To run feff_convert.py, enter the following into the command line::
+To run `feffinp_convert`, use::
 
-    python3 feff_version_converter_script/feff_convert.py \
-        feff_version_converter_script/tests/inputs/cu_fcc_feff85l.inp \
-        --to feff6 -o cu_fcc_converted.inp
+    feffinp_convert cu_fcc_feff85l.inp  --to feff6 -o cu_fcc_converted.inp
 
 Two warnings will be printed *due to FEFF8.5L having more settings than FEFF6L.*::
 
@@ -57,9 +51,6 @@ Options
     ``compatible`` (default) keeps the calculation Feff6-like, so the
     two versions stay comparable. ``native`` keeps ``SCF``, ``FMS``
     and ``XANES`` and lets the newer version use its own physics.
-
-``--run``
-    Also runs the target executable, if one is on your PATH.
 
 
 A note on S02
