@@ -2,18 +2,18 @@
 <html lang="en" data-content_root="./">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta property="og:title" content="Usage from Python" />
+<meta property="og:title" content="Python Usage" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="usage.html" />
 <meta property="og:site_name" content="feffdb" />
-<meta property="og:description" content="The feffdb Python module allows a user to look up data from the FeffDB, and to add data to it." />
+<meta property="og:description" content="The feffdb Python module allows users to look up and extract Feff paths, the associated Feff input files used to generate those paths, and the CIF files (or possibly other structural files) that we..." />
 <meta property="og:image:width" content="1146" />
 <meta property="og:image:height" content="600" />
-<meta property="og:image" content="_images/social_previews/summary_usage_cf12a6fa.png" />
-<meta property="og:image:alt" content="The feffdb Python module allows a user to look up data from the FeffDB, and to add data to it." />
-<meta name="description" content="The feffdb Python module allows a user to look up data from the FeffDB, and to add data to it." />
+<meta property="og:image" content="_images/social_previews/summary_usage_6a999f40.png" />
+<meta property="og:image:alt" content="The feffdb Python module allows users to look up and extract Feff paths, the associated Feff input files used to generate those paths, and the CIF files (or possibly other structural files) that we..." />
+<meta name="description" content="The feffdb Python module allows users to look up and extract Feff paths, the associated Feff input files used to generate those paths, and the CIF files (or possibly other structural files) that we..." />
 <meta name="twitter:card" content="summary_large_image" />
-<title>Usage from Python - FeffDB: Database of Feff EXAFS calculations</title><link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Motivation" href="motivation.html"><link rel="prev" title="Installation" href="install.html"><script data-cfasync="false">(function(){
+<title>Python Usage - FeffDB: Database of Feff EXAFS calculations</title><link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Motivation" href="motivation.html"><link rel="prev" title="feffdb CLI" href="cli.html"><script data-cfasync="false">(function(){
     const m = localStorage.getItem("breeze-mode") || "auto";
     const d = document.documentElement.dataset;
     d.mode = m;
@@ -21,7 +21,7 @@
       ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
       : m;
   })();
-  </script><link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" /><link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" /><link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" /><link rel="stylesheet" type="text/css" href="_static/styles/breeze.css?v=7c62c100" /><script defer="defer" src="_static/scripts/breeze.js?v=dac9f8c6"></script></head>
+  </script><link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" /><link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" /><link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" /><link rel="stylesheet" type="text/css" href="_static/styles/breeze.css?v=7c62c100" /><script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script><script defer="defer" src="_static/scripts/breeze.js?v=dac9f8c6"></script></head>
 <body>
   
   
@@ -93,7 +93,7 @@
       d="M3.75 6.75h16.5M3.75 12H12m-8.25 5.25h12.5"
     />
   </svg>
-</label><ul><li class="toctree-l1"><a class="reference internal" href="install.html">Installation</a></li><li class="toctree-l1 current"><a class="current reference internal" href="#">Usage from Python</a></li><li class="toctree-l1"><a class="reference internal" href="motivation.html">Motivation</a></li><li class="toctree-l1"><a class="reference internal" href="contrib.html">Contributing to FeffDB</a></li><li class="toctree-l1"><a class="reference internal" href="dbschema.html">The FeffDB Database</a></li></ul><div class="bz-dropdown">
+</label><ul><li class="toctree-l1"><a class="reference internal" href="install.html">Installation</a></li><li class="toctree-l1"><a class="reference internal" href="cli.html"><cite>feffdb</cite> CLI</a></li><li class="toctree-l1 current"><a class="current reference internal" href="#">Python Usage</a></li><li class="toctree-l1"><a class="reference internal" href="motivation.html">Motivation</a></li><li class="toctree-l1"><a class="reference internal" href="contrib.html">Contributing</a></li><li class="toctree-l1"><a class="reference internal" href="dbschema.html">Database Schema</a></li><li class="toctree-l1"><a class="reference internal" href="feffinp_convert.html"><cite>feffinp_convert</cite></a></li></ul><div class="bz-dropdown">
     <button aria-haspopup="true" aria-expanded="false">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
         <g
@@ -124,7 +124,7 @@
         </svg>
       </a>
     </li><li class="bz-breadcrumbs-current">
-      <span>Usage from Python</span>
+      <span>Python Usage</span>
     </li>
   </ol>
 </nav>
@@ -171,23 +171,512 @@
         </a>
       </li></ul>
   </div>
-</div><section id="usage-from-python">
-<span id="usage"></span><h1>Usage from Python<a class="headerlink" href="#usage-from-python" title="Link to this heading">#</a></h1>
-<p>The  <cite>feffdb</cite> Python module allows a user to look up data from the
-FeffDB, and to add data to it.</p>
+</div><section id="python-usage">
+<span id="usage"></span><h1>Python Usage<a class="headerlink" href="#python-usage" title="Link to this heading">#</a></h1>
+<p>The <cite>feffdb</cite> Python module allows users to look up and extract Feff
+paths, the associated Feff input files used to generate those paths,
+and the CIF files (or possibly other structural files) that were used
+to generate those Feff inputt files.  Basic EXAFS calculations of
+<span class="math notranslate nohighlight">\(\chi(k)\)</span> using the Feff Paths are also supported, though more
+comprehensive tools for working with the Feff Paths are available in
+<a class="reference external" href="https://xraypy.github.io/xraylarch/">xraylarch</a>.</p>
+<p>Users can also add Feff Paths, along with the associated Feff input
+file and CIF file, to their local copy of the database for later use.</p>
+<p>Of course, CIF files can be found from a variety of sources.
+Converting these to Feff input files is relatively easy with tools
+such as <a class="reference external" href="https://xraypy.github.io/larxite/">larixite</a>.  And running Feff for EXAFS calculations is
+relatively fast.  Still, having to find a suitable structure file and
+run through this process is time-consuming and being able to access
+calculations from a curated set of Paths has many benefits.</p>
+<section id="database-location">
+<span id="dblocation"></span><h2>Database location<a class="headerlink" href="#database-location" title="Link to this heading">#</a></h2>
+<p>On installation, the version of the SQLite3 database distributed with
+the Python package (<a class="reference external" href="https://github.com/xraypy/feffdb/raw/refs/heads/main/feffdb/feffdat.db">feffdat.db</a>), is installed into the folder with
+the Python code.  This folder may not be writeable by all users, for
+example if it had been installed with elevated privileges or into a
+system-with Python environment.  Users may want to add Feff Paths and
+maintain a personal copy of FeffDB that survives reinstallation of the
+Python package and can be used from multiple Python environments.</p>
+<p>To accomodate having a user-specific FeffDB database, the Python
+package will look in a user-specific folder for a valid FeffDB
+database. This location depends on operation system, being</p>
+<blockquote>
+<div><div class="table docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Operating System</p></th>
+<th class="head"><p>default FeffDB location</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Windows</p></td>
+<td><p>C:Users&lt;UserName&gt;AppDataLocalfeffdbfeffdbfeffdat.db</p></td>
+</tr>
+<tr class="row-odd"><td><p>macOS</p></td>
+<td><p>/Users/&lt;UserName&gt;/Library/Application Support/feffdb/feffdat.db</p></td>
+</tr>
+<tr class="row-even"><td><p>Linux</p></td>
+<td><p>/home/&lt;UserName&gt;/.local/feffdb/feffdat.db</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div></blockquote>
+<p>By default, if this file is not found, the Python library will try to
+copy it from the installed Python source directory.  If this cannot be
+copied, the library will fall back to using the as-installed version.</p>
+<p>You can specify using a different FeffDB database in two ways:</p>
+<blockquote>
+<div><ol class="arabic simple">
+<li><p>setting the environmental variable FEFFDB_FILE</p></li>
+<li><p>explicitly setting the value of <cite>dbname</cite> to either the <cite>feffdb</cite>
+CLI or when creating the FeffDatabase object.</p></li>
+</ol>
+</div></blockquote>
+<p>In both cases, the argument should be the full path to the FEFFDB
+file.  To recap, the order for deciding which FEFFDB to use are:</p>
+<blockquote>
+<div><ol class="arabic simple">
+<li><p>if explicity given, and that path exists, it is used.</p></li>
+<li><p>if FEFFDB_FILE environment variable is set, and that path exists, it is used.</p></li>
+<li><p>if the ‘user-installed FEFFDB file` from the table above exists, it is used.</p></li>
+<li><p>if the ‘user-installed FEFFDB file` does not exist, the
+installed FEFFDB is attempted to be copied to that location.</p></li>
+<li><p>finally, the installed FEFFDB is used.</p></li>
+</ol>
+</div></blockquote>
+</section>
+<section id="feffdb-functions">
+<span id="module-feffdb"></span><h2><a class="reference internal" href="#module-feffdb" title="feffdb"><code class="xref py py-mod docutils literal notranslate"><span class="pre">feffdb</span></code></a> functions<a class="headerlink" href="#feffdb-functions" title="Link to this heading">#</a></h2>
+<p>These functions can be used from Python to look up the name of the
+current FeffDB, or to create a new, empty version</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="feffdb.get_feffdb">
+<span class="sig-prename descclassname"><span class="pre">feffdb.</span></span><span class="sig-name descname"><span class="pre">get_feffdb</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">dbname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Path</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Path</span></span></span><a class="headerlink" href="#feffdb.get_feffdb" title="Link to this definition">#</a></dt>
+<dd><p>return Path to FEFF DB file</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>dbname</strong> (<em>str</em><em> or </em><em>None</em>) – name or Path of the Feff Database or None</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Path of Feff database to use.</p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<ol class="arabic simple">
+<li><p>First, if the passed dbname is a valid FeffDB, that is used.</p></li>
+<li><p>Then, if the Environmental Variable FEFFDB_FILE is set (and
+is a valid FeffDB), that is used.</p></li>
+<li><p>Then <cite>platformsdir.user_data_dir()</cite> is used to find a
+<cite>feffdb</cite> folder. if <cite>feffdat.db</cite> exists, that is used.</p></li>
+<li><p>Then, <cite>platformsdir.user_data_dir(‘feffdb’)</cite> is created and
+“feffdat.db” from the source directory is copied there, and
+that copy is used.</p></li>
+<li><p>Finally, “feffdat.db” from the source directory is used.</p></li>
+</ol>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="feffdb.create_feffdb">
+<span class="sig-prename descclassname"><span class="pre">feffdb.</span></span><span class="sig-name descname"><span class="pre">create_feffdb</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dbname</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#feffdb.create_feffdb" title="Link to this definition">#</a></dt>
+<dd><p>create FeffData.DB</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>dbname</strong> (<em>str</em><em> or </em><em>None</em>) – name or Path of the Feff Database or None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p>As an example:</p>
+<p><code class="docutils literal notranslate"><span class="pre">`</span>
+<span class="pre">&gt;&gt;&gt;</span> <span class="pre">from</span> <span class="pre">feffdb</span> <span class="pre">import</span> <span class="pre">get_feffdb</span>
+<span class="pre">&gt;&gt;&gt;</span> <span class="pre">get_feffdb()</span>
+<span class="pre">PosixPath('/Users/Monk/Library/Application</span> <span class="pre">Support/feffdb/feffdat.db')</span>
+<span class="pre">`</span></code></p>
+</section>
+<section id="fefffdatabase">
+<h2><code class="xref py py-class docutils literal notranslate"><span class="pre">FefffDatabase</span></code><a class="headerlink" href="#fefffdatabase" title="Link to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="feffdb.FeffDatabase">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">feffdb.</span></span><span class="sig-name descname"><span class="pre">FeffDatabase</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dbname</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">create_ok</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">read_only</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#feffdb.FeffDatabase" title="Link to this definition">#</a></dt>
+<dd><p>create a FeffDB Database instance</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dbname</strong> (<em>str</em><em> or </em><em>None</em>) – filename or Path to database file [None]</p></li>
+<li><p><strong>create_ok</strong> (<em>bool</em>) – whether it is OK to create a new FeffDB [False]</p></li>
+<li><p><strong>read_only</strong> (<em>bool</em>) – whether to try to open FeffDB as read-only [False]</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>FeffDatabase instance</p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<ol class="arabic simple">
+<li><p>if <cite>dbname</cite> is <cite>None</cite>, it will be found with the <cite>get_feffdb</cite> function.</p></li>
+</ol>
+</dd></dl>
+
+<p>The main interface to <cite>feffdb</cite> is the <a class="reference internal" href="#feffdb.FeffDatabase" title="feffdb.FeffDatabase"><code class="xref py py-class docutils literal notranslate"><span class="pre">FeffDatabase</span></code></a> class,
+which can be used with:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">feffdb</span><span class="w"> </span><span class="kn">import</span> <span class="n">FeffDatabase</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">fdb</span> <span class="o">=</span> <span class="n">FeffDatabase</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">fdb</span><span class="p">)</span>
+<span class="go">FeffDatabase('/Users/Monk/Library/Application Support/feffdb/feffdat.db') dbversion=0.9.0</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">znpath</span> <span class="ow">in</span> <span class="n">fdb</span><span class="o">.</span><span class="n">list_feffdat</span><span class="p">(</span><span class="n">absorber</span><span class="o">=</span><span class="s1">'Zn'</span><span class="p">,</span> <span class="n">scatterer</span><span class="o">=</span><span class="s1">'O'</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">znpath</span><span class="p">[</span><span class="s1">'label'</span><span class="p">],</span> <span class="n">znpath</span><span class="p">[</span><span class="s1">'reff'</span><span class="p">],</span> <span class="n">znpath</span><span class="p">[</span><span class="s1">'edge'</span><span class="p">],</span> <span class="n">znpath</span><span class="p">[</span><span class="s1">'formula'</span><span class="p">)</span>
+<span class="go">ZnO211 2.1105 K ZnCO3</span>
+<span class="go">ZnO197 1.9738 K ZnO</span>
+<span class="go">ZnO193 1.9335 K Zn3As2O6</span>
+<span class="go">...</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">feffdat_ZnO197</span> <span class="o">=</span> <span class="n">fdb</span><span class="o">.</span><span class="n">get_feffdat</span><span class="p">(</span><span class="s1">'ZnO197'</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Here, “feffdat_ZnO211” will be the text of the Feff Datafile for that path.</p>
+</section>
+<section id="fefffdatabase-methods">
+<h2><code class="xref py py-class docutils literal notranslate"><span class="pre">FefffDatabase</span></code> methods<a class="headerlink" href="#fefffdatabase-methods" title="Link to this heading">#</a></h2>
+<dl class="py method">
+<dt class="sig sig-object py" id="feffdb.FeffDatabase.get_version">
+<span class="sig-prename descclassname"><span class="pre">FeffDatabase.</span></span><span class="sig-name descname"><span class="pre">get_version</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#feffdb.FeffDatabase.get_version" title="Link to this definition">#</a></dt>
+<dd><p>get version information</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict with version information</p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>sets <cite>.dbversion</cite> and <cite>.dbversion_full</cite> attributes</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="feffdb.FeffDatabase.get_feffdat">
+<span class="sig-prename descclassname"><span class="pre">FeffDatabase.</span></span><span class="sig-name descname"><span class="pre">get_feffdat</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">feffid</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#feffdb.FeffDatabase.get_feffdat" title="Link to this definition">#</a></dt>
+<dd><p>get text of feff.dat, either by ‘id’ or by ‘label’ in feffdat table</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>feffid</strong> (<em>int</em><em> or </em><em>str</em>) – id or label for Feff data entry</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>text of Feff data file.</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#feffdb.FeffDatabase.get_feffdat_full" title="feffdb.FeffDatabase.get_feffdat_full"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_feffdat_full</span></code></a></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="feffdb.FeffDatabase.get_feffdat_full">
+<span class="sig-prename descclassname"><span class="pre">FeffDatabase.</span></span><span class="sig-name descname"><span class="pre">get_feffdat_full</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">feffid</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#feffdb.FeffDatabase.get_feffdat_full" title="Link to this definition">#</a></dt>
+<dd><p>return dictionay with full data for a feffid (‘id’ or ‘label’ in feffdat table).
+This will include the text Feff.inp and CIF source files, and the name of the
+donator.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>feffid</strong> (<em>int</em><em> or </em><em>str</em>) – id or label for Feff data entry</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict with keys: ‘label’, ‘absorber’, ‘scatterer’, ‘reff’,
+‘nleg’, ‘edge’, ‘degen’, ‘geometry’, ‘description’,
+‘feffdat_id’, ‘feffdat’, ‘feffinp_id’, ‘feffinp’,
+‘cif_id’, ‘cif’, ‘cluster_id’, ‘cluster’,
+‘donator_id’, ‘donator_name’, ‘donator_email’</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p>The <cite>geometry</cite> value will be a list (of length ‘nleg’) of atoms in the
+scatterin path as taken from the Feff data file.  This will have the
+absorber first, and then each atom in the path.  Each item in the list
+will be a list of [AtomicSymbol, AtomicNumber, IPOT, AtomicMass, X, Y,
+Z], where IPOT is the potential number in the Feff calculation (=0
+always signifying the absorber) AtomicMass in AMU, and X, Y, Z in
+Angstroms.</p>
+<p>The values for the keywords ending with <cite>_id</cite> (so <cite>feffdat_id</cite>,
+<cite>feffinp_id</cite>, <cite>cif_id</cite>, <cite>cluster_id</cite>, and <cite>donator_id</cite>) are the
+integer row IDs for the corresponding tables.</p>
+<p>If a structure has no CIF of Cluster (and only one of these makes
+sense for any calculation) then those entries will be missing.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="feffdb.FeffDatabase.list_feffdat">
+<span class="sig-prename descclassname"><span class="pre">FeffDatabase.</span></span><span class="sig-name descname"><span class="pre">list_feffdat</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">absorber</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">scatterer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">edge</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">rmin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">rmax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">20.0</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">with_geometry</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="headerlink" href="#feffdb.FeffDatabase.list_feffdat" title="Link to this definition">#</a></dt>
+<dd><p>get a list of feff.dat files matching on one or more criteria:</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>absorber</strong> (<em>str</em><em> or </em><em>None</em>) – symbol for absorber [None for all]</p></li>
+<li><p><strong>scatterer</strong> (<em>str</em><em> or </em><em>None</em>) – symbol for scatterer [None for all]</p></li>
+<li><p><strong>edge</strong> (<em>str</em><em> or </em><em>None</em>) – string for absorption edge [None for all]</p></li>
+<li><p><strong>rmin</strong> (<em>float</em>) – minimum R value  [0.0]</p></li>
+<li><p><strong>rmax</strong> (<em>float</em>) – maximum R value  [20.0]</p></li>
+<li><p><strong>with_geometry</strong> (<em>bool</em>) – whether to include ‘geometry’  [True]</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list of path dictionaries</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="feffdb.FeffDatabase.get_feffinp">
+<span class="sig-prename descclassname"><span class="pre">FeffDatabase.</span></span><span class="sig-name descname"><span class="pre">get_feffinp</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">feffinp_id</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#feffdb.FeffDatabase.get_feffinp" title="Link to this definition">#</a></dt>
+<dd><p>get text of feff.inp by id in feffinp table</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="feffdb.FeffDatabase.get_feffinp_for_feffdat">
+<span class="sig-prename descclassname"><span class="pre">FeffDatabase.</span></span><span class="sig-name descname"><span class="pre">get_feffinp_for_feffdat</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">feffid</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#feffdb.FeffDatabase.get_feffinp_for_feffdat" title="Link to this definition">#</a></dt>
+<dd><p>get text of feff.inp for a Feff.dat file</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="feffdb.FeffDatabase.get_cifinp_for_feffinp">
+<span class="sig-prename descclassname"><span class="pre">FeffDatabase.</span></span><span class="sig-name descname"><span class="pre">get_cifinp_for_feffinp</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">feffinp_id</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#feffdb.FeffDatabase.get_cifinp_for_feffinp" title="Link to this definition">#</a></dt>
+<dd><p>get text of CIF for a feff.inp file</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="feffdb.FeffDatabase.add_feffdat">
+<span class="sig-prename descclassname"><span class="pre">FeffDatabase.</span></span><span class="sig-name descname"><span class="pre">add_feffdat</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">feffdat</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">feffinp_file</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">cif_file</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">cluster_file</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">label</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">description</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">avoid_duplicates</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">rtoler</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.02</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="headerlink" href="#feffdb.FeffDatabase.add_feffdat" title="Link to this definition">#</a></dt>
+<dd><p>add a Feff.dat file to the database</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>feffdat</strong> (<em>str</em><em> or </em><em>Path</em>) – name or Path of Feff data file</p></li>
+<li><p><strong>feffinp_file</strong> (<em>str</em><em> or </em><em>Path</em>) – name or Path of Feff input file (required!)</p></li>
+<li><p><strong>cif_file</strong> (<em>str</em><em> or </em><em>Path</em><em> or </em><em>None</em>) – name or Path of CIF file [None]</p></li>
+<li><p><strong>cluster_file</strong> (<em>str</em><em> or </em><em>Path</em><em> or </em><em>None</em>) – name or Path of cluster file [None]</p></li>
+<li><p><strong>label</strong> (<em>str</em><em> or </em><em>None</em>) – path label, must be unique [None]</p></li>
+<li><p><strong>description</strong> (<em>str on None</em>) – path description [None]</p></li>
+<li><p><strong>avoid_duplicates</strong> (<em>bool</em>) – whether to avoid duplicates [True]</p></li>
+<li><p><strong>rtoler</strong> (<em>float</em>) – distance tolerance when avoiding duplicates [0.02]</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<ol class="arabic simple">
+<li><p>if <cite>label</cite> is <cite>None</cite> it will be built from Absorber, Scatterer,
+distance, and possibly edge.</p></li>
+<li><p><cite>label</cite> will be checked for uniqueness</p></li>
+<li><p>if <cite>description</cite> is None, the Path name will be used.</p></li>
+<li><p><cite>avoild duplicates</cite> checks Absorber, Scatterer, distance, and edge</p></li>
+</ol>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="feffdb.FeffDatabase.add_feffinp">
+<span class="sig-prename descclassname"><span class="pre">FeffDatabase.</span></span><span class="sig-name descname"><span class="pre">add_feffinp</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">feffinp_file</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">cif_file</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">cluster_file</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="headerlink" href="#feffdb.FeffDatabase.add_feffinp" title="Link to this definition">#</a></dt>
+<dd><p>add a Feff input file to the database</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>feffinp_file</strong> (<em>str</em><em> or </em><em>Path</em>) – name or Path of Feff input file</p></li>
+<li><p><strong>cif_file</strong> (<em>str</em><em> or </em><em>Path</em><em> or </em><em>None</em>) – name or Path of CIF file [None]</p></li>
+<li><p><strong>cluster_file</strong> (<em>str</em><em> or </em><em>Path</em><em> or </em><em>None</em>) – name or Path of cluster file [None]</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="feffdb.FeffDatabase.add_cif_file">
+<span class="sig-prename descclassname"><span class="pre">FeffDatabase.</span></span><span class="sig-name descname"><span class="pre">add_cif_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cif_file</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#feffdb.FeffDatabase.add_cif_file" title="Link to this definition">#</a></dt>
+<dd><p>add a CIF file to the database</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>cif_file</strong> (<em>str</em><em> or </em><em>Path</em>) – name or Path of CIF file</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="feffdb.FeffDatabase.add_cluster_file">
+<span class="sig-prename descclassname"><span class="pre">FeffDatabase.</span></span><span class="sig-name descname"><span class="pre">add_cluster_file</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">cluster_file</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">format</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'xyz'</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">formula</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'unknown'</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">compound</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'unknown'</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">notes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="headerlink" href="#feffdb.FeffDatabase.add_cluster_file" title="Link to this definition">#</a></dt>
+<dd><p>add a cluster file (say, XYZ) to the database</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>cluster_file</strong> (<em>str</em><em> or </em><em>Path</em>) – name or Path of cluster file</p></li>
+<li><p><strong>format</strong> (<em>str</em>) – cluster format/type [‘xyz’]</p></li>
+<li><p><strong>formula</strong> (<em>str</em>) – chemical formula [‘unknown’]</p></li>
+<li><p><strong>compound</strong> (<em>str</em>) – compound name [‘unknown’]</p></li>
+<li><p><strong>notes</strong> (<em>str</em>) – cluster notes [‘’]</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="feffdb.FeffDatabase.add_person">
+<span class="sig-prename descclassname"><span class="pre">FeffDatabase.</span></span><span class="sig-name descname"><span class="pre">add_person</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">email</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">password</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#feffdb.FeffDatabase.add_person" title="Link to this definition">#</a></dt>
+<dd><p>add a person (email, optional name) to feffdat table:
+used for ratings and to identify added feff.dat files</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="feffdb.FeffDatabase.get_person">
+<span class="sig-prename descclassname"><span class="pre">FeffDatabase.</span></span><span class="sig-name descname"><span class="pre">get_person</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">email</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#feffdb.FeffDatabase.get_person" title="Link to this definition">#</a></dt>
+<dd><p>get person by email</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="feffdb.FeffDatabase.check_person_password">
+<span class="sig-prename descclassname"><span class="pre">FeffDatabase.</span></span><span class="sig-name descname"><span class="pre">check_person_password</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">email</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">password</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#feffdb.FeffDatabase.check_person_password" title="Link to this definition">#</a></dt>
+<dd><p>check validity of a person’s password</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="feffdb.FeffDatabase.get_feffdat_ratings">
+<span class="sig-prename descclassname"><span class="pre">FeffDatabase.</span></span><span class="sig-name descname"><span class="pre">get_feffdat_ratings</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">feffdat_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">email</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="headerlink" href="#feffdb.FeffDatabase.get_feffdat_ratings" title="Link to this definition">#</a></dt>
+<dd><p>get all ratings for feff.dat file either by feffdat_id or by email</p>
+</dd></dl>
+
+</section>
+<section id="example-re-run-feff8">
+<h2>Example: Re-run Feff8<a class="headerlink" href="#example-re-run-feff8" title="Link to this heading">#</a></h2>
+<p>As an example, we can extract a Feff input file, save it to disk and
+use it to run Feff8L.  This uses the interface to run Feff8L from the
+<cite>xraylarch</cite> project:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pathlib</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">feffdb</span><span class="w"> </span><span class="kn">import</span> <span class="n">FeffDatabase</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">larch.xafs</span><span class="w"> </span><span class="kn">import</span> <span class="n">feff8l</span>
+
+<span class="c1"># create a Feff Database</span>
+<span class="n">fdb</span> <span class="o">=</span> <span class="n">FeffDatabase</span><span class="p">()</span>
+
+<span class="n">feffpath_info</span> <span class="o">=</span> <span class="n">fdb</span><span class="o">.</span><span class="n">get_feffdat_full</span><span class="p">(</span><span class="s1">'VO206'</span><span class="p">)</span>
+
+<span class="n">feffdir</span> <span class="o">=</span> <span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="s1">'Feff_VO206'</span><span class="p">)</span>
+<span class="n">feffdir</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">feffdir</span><span class="o">/</span><span class="s1">'feff.inp'</span><span class="p">,</span> <span class="s1">'w'</span><span class="p">)</span> <span class="k">as</span> <span class="n">fh</span><span class="p">:</span>
+    <span class="n">fh</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">feffpath_info</span><span class="p">[</span><span class="s1">'feffinp'</span><span class="p">])</span>
+
+<span class="c1"># and now run Feff8</span>
+<span class="n">feff8l</span><span class="p">(</span><span class="n">folder</span><span class="o">=</span><span class="n">feffdir</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
 </section>
 
 </article><footer class="bz-article-footer">
   
   
-    <nav class="bz-related-pages" aria-label="Related pages navigation"><a class="bz-related-pages-previous" href="install.html" rel="prev">
-    <span>Previous</span><span class="bz-related-pages-title">Installation</span></a><a class="bz-related-pages-next" href="motivation.html" rel="next">
+    <nav class="bz-related-pages" aria-label="Related pages navigation"><a class="bz-related-pages-previous" href="cli.html" rel="prev">
+    <span>Previous</span><span class="bz-related-pages-title"><cite>feffdb</cite> CLI</span></a><a class="bz-related-pages-next" href="motivation.html" rel="next">
     <span>Next</span>
     <span class="bz-related-pages-title">Motivation</span>
   </a></nav>
   
 
-</footer></main>
+</footer><aside class="bz-sidebar-secondary" data-drawer="bz-sidebar-secondary">
+  
+  
+    <nav class="bz-sidebar-toc" aria-label="Table of contents">
+  <p>On this page</p><ul>
+<li><a class="reference internal" href="#database-location">Database location</a></li>
+<li><a class="reference internal" href="#feffdb-functions"><code class="xref py py-mod docutils literal notranslate"><span class="pre">feffdb</span></code> functions</a><ul>
+<li><a class="reference internal" href="#feffdb.get_feffdb"><code class="docutils literal notranslate"><span class="pre">get_​feffdb()</span></code></a></li>
+<li><a class="reference internal" href="#feffdb.create_feffdb"><code class="docutils literal notranslate"><span class="pre">create_​feffdb()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#fefffdatabase"><code class="xref py py-class docutils literal notranslate"><span class="pre">FefffDatabase</span></code></a><ul>
+<li><a class="reference internal" href="#feffdb.FeffDatabase"><code class="docutils literal notranslate"><span class="pre">FeffDatabase</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#fefffdatabase-methods"><code class="xref py py-class docutils literal notranslate"><span class="pre">FefffDatabase</span></code> methods</a><ul>
+<li><a class="reference internal" href="#feffdb.FeffDatabase.get_version"><code class="docutils literal notranslate"><span class="pre">FeffDatabase​.get_​version()</span></code></a></li>
+<li><a class="reference internal" href="#feffdb.FeffDatabase.get_feffdat"><code class="docutils literal notranslate"><span class="pre">FeffDatabase​.get_​feffdat()</span></code></a></li>
+<li><a class="reference internal" href="#feffdb.FeffDatabase.get_feffdat_full"><code class="docutils literal notranslate"><span class="pre">FeffDatabase​.get_​feffdat_​full()</span></code></a></li>
+<li><a class="reference internal" href="#feffdb.FeffDatabase.list_feffdat"><code class="docutils literal notranslate"><span class="pre">FeffDatabase​.list_​feffdat()</span></code></a></li>
+<li><a class="reference internal" href="#feffdb.FeffDatabase.get_feffinp"><code class="docutils literal notranslate"><span class="pre">FeffDatabase​.get_​feffinp()</span></code></a></li>
+<li><a class="reference internal" href="#feffdb.FeffDatabase.get_feffinp_for_feffdat"><code class="docutils literal notranslate"><span class="pre">FeffDatabase​.get_​feffinp_​for_​feffdat()</span></code></a></li>
+<li><a class="reference internal" href="#feffdb.FeffDatabase.get_cifinp_for_feffinp"><code class="docutils literal notranslate"><span class="pre">FeffDatabase​.get_​cifinp_​for_​feffinp()</span></code></a></li>
+<li><a class="reference internal" href="#feffdb.FeffDatabase.add_feffdat"><code class="docutils literal notranslate"><span class="pre">FeffDatabase​.add_​feffdat()</span></code></a></li>
+<li><a class="reference internal" href="#feffdb.FeffDatabase.add_feffinp"><code class="docutils literal notranslate"><span class="pre">FeffDatabase​.add_​feffinp()</span></code></a></li>
+<li><a class="reference internal" href="#feffdb.FeffDatabase.add_cif_file"><code class="docutils literal notranslate"><span class="pre">FeffDatabase​.add_​cif_​file()</span></code></a></li>
+<li><a class="reference internal" href="#feffdb.FeffDatabase.add_cluster_file"><code class="docutils literal notranslate"><span class="pre">FeffDatabase​.add_​cluster_​file()</span></code></a></li>
+<li><a class="reference internal" href="#feffdb.FeffDatabase.add_person"><code class="docutils literal notranslate"><span class="pre">FeffDatabase​.add_​person()</span></code></a></li>
+<li><a class="reference internal" href="#feffdb.FeffDatabase.get_person"><code class="docutils literal notranslate"><span class="pre">FeffDatabase​.get_​person()</span></code></a></li>
+<li><a class="reference internal" href="#feffdb.FeffDatabase.check_person_password"><code class="docutils literal notranslate"><span class="pre">FeffDatabase​.check_​person_​password()</span></code></a></li>
+<li><a class="reference internal" href="#feffdb.FeffDatabase.get_feffdat_ratings"><code class="docutils literal notranslate"><span class="pre">FeffDatabase​.get_​feffdat_​ratings()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#example-re-run-feff8">Example:​ Re-run Feff8</a></li>
+</ul></nav>
+  
+    
+
+
+  
+    
+  
+    
+  
+
+</aside></main>
   </div>
 <footer class="bz-footer">
   <div class="bz-footer-copyright"><p class="bz-copyright">© Copyright 2026, FeffDB Team, Argonne National Laboratory, The University of Chicago</p><p>
@@ -218,5 +707,5 @@ FeffDB, and to add data to it.</p>
   <label class="bz-overlay bz-overlay-primary" for="bz-sidebar-primary"></label>
   <label class="bz-overlay bz-overlay-secondary" for="bz-sidebar-secondary"></label>
   <input type="checkbox" name="bz-sidebar-primary" id="bz-sidebar-primary" aria-label="Toggle section navigation">
-  <input type="checkbox" name="bz-sidebar-secondary" id="bz-sidebar-secondary" aria-label="Toggle table of contents"><script src="_static/documentation_options.js?v=2709fde1"></script><script src="_static/doctools.js?v=fd6eb6e6"></script><script src="_static/sphinx_highlight.js?v=6ffebe34"></script><script src="_static/clipboard.min.js?v=a7894cd8"></script><script src="_static/copybutton.js?v=f281be69"></script><script src="_static/design-tabs.js?v=f930bc37"></script><script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script></body>
+  <input type="checkbox" name="bz-sidebar-secondary" id="bz-sidebar-secondary" aria-label="Toggle table of contents"><script src="_static/documentation_options.js?v=2709fde1"></script><script src="_static/doctools.js?v=fd6eb6e6"></script><script src="_static/sphinx_highlight.js?v=6ffebe34"></script><script src="_static/clipboard.min.js?v=a7894cd8"></script><script src="_static/copybutton.js?v=f281be69"></script><script src="_static/design-tabs.js?v=f930bc37"></script><script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script><script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script></body>
 </html>

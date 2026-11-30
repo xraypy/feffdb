@@ -13,7 +13,7 @@
 <meta property="og:image:alt" content="Feff is a collection of programs for calculating X-ray absorption and related spectroscopies. The code and research that went into the physical insight for these calculations originated with the wo..." />
 <meta name="description" content="Feff is a collection of programs for calculating X-ray absorption and related spectroscopies. The code and research that went into the physical insight for these calculations originated with the wo..." />
 <meta name="twitter:card" content="summary_large_image" />
-<title>Motivation - FeffDB: Database of Feff EXAFS calculations</title><link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Contributing to FeffDB" href="contrib.html"><link rel="prev" title="Usage from Python" href="usage.html"><script data-cfasync="false">(function(){
+<title>Motivation - FeffDB: Database of Feff EXAFS calculations</title><link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Contributing" href="contrib.html"><link rel="prev" title="Python Usage" href="usage.html"><script data-cfasync="false">(function(){
     const m = localStorage.getItem("breeze-mode") || "auto";
     const d = document.documentElement.dataset;
     d.mode = m;
@@ -93,7 +93,7 @@
       d="M3.75 6.75h16.5M3.75 12H12m-8.25 5.25h12.5"
     />
   </svg>
-</label><ul><li class="toctree-l1"><a class="reference internal" href="install.html">Installation</a></li><li class="toctree-l1"><a class="reference internal" href="usage.html">Usage from Python</a></li><li class="toctree-l1 current"><a class="current reference internal" href="#">Motivation</a></li><li class="toctree-l1"><a class="reference internal" href="contrib.html">Contributing to FeffDB</a></li><li class="toctree-l1"><a class="reference internal" href="dbschema.html">The FeffDB Database</a></li></ul><div class="bz-dropdown">
+</label><ul><li class="toctree-l1"><a class="reference internal" href="install.html">Installation</a></li><li class="toctree-l1"><a class="reference internal" href="cli.html"><cite>feffdb</cite> CLI</a></li><li class="toctree-l1"><a class="reference internal" href="usage.html">Python Usage</a></li><li class="toctree-l1 current"><a class="current reference internal" href="#">Motivation</a></li><li class="toctree-l1"><a class="reference internal" href="contrib.html">Contributing</a></li><li class="toctree-l1"><a class="reference internal" href="dbschema.html">Database Schema</a></li><li class="toctree-l1"><a class="reference internal" href="feffinp_convert.html"><cite>feffinp_convert</cite></a></li></ul><div class="bz-dropdown">
     <button aria-haspopup="true" aria-expanded="false">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
         <g
@@ -194,12 +194,14 @@ done.</p>
 identify the absorbing atom and X-ray edge.  The atomic cluster does
 not need to be too big, or generated from a crystal structure, but
 this is an easy way to start, and the expectation for the calculations here.</p>
-<p>FeffDB is a collection of Feff EXAFS calculations – effectively, the
-<code class="docutils literal notranslate"><span class="pre">feff0001.dat</span></code> (and maybe <code class="docutils literal notranslate"><span class="pre">feff0002.dat</span></code>) files for the first
-neighbor from running Feff (all the results are currently from
-Feff8L).  When possible (and for all current examples), the content of
-the <code class="docutils literal notranslate"><span class="pre">feff.inp</span></code> file used for the calculation, and the CIF file used
-to generate that <code class="docutils literal notranslate"><span class="pre">feff.inp</span></code> file are also included in the database.</p>
+<p>FeffDB is a collection of Feff EXAFS calculations – currently, up to five
+single-scattering paths are kept for each bond type. The number of stored files is decided by the variable n_total, which sums the coordination number over the different paths that are so far included. So once n_total &gt;= 16, or once 5 paths have been stored (whichever comes first), the loop that appends feffXXXX.dat path files will stop. (Interpretation is that once the sum of neighbors in the FEFF paths is greater than or equal to 16, we stop adding more FEFF paths to the db.)
+These are the first shell paths: they are taken in the order Feff lists them, out to 1.25 times
+the shortest path length, and paths within 0.03 Ang of the one before are
+skipped, so the five kept paths are not necessarily <code class="docutils literal notranslate"><span class="pre">feff0001.dat</span></code> through
+<code class="docutils literal notranslate"><span class="pre">feff0005.dat</span></code>. When possible (and for all current examples), the content
+of the <code class="docutils literal notranslate"><span class="pre">feff.inp</span></code> file used for the calculation, and the CIF file used to
+generate that <code class="docutils literal notranslate"><span class="pre">feff.inp</span></code> file are also included in the database.</p>
 <p>The data are stored in a single file (typically called <cite>feffdat.db</cite>)
 that is an SQLite3 database.  This stores data in a number of Tables,
 with columns of fixed name and intended meaning, but many rows, one
@@ -210,9 +212,9 @@ for each entry.</p>
   
   
     <nav class="bz-related-pages" aria-label="Related pages navigation"><a class="bz-related-pages-previous" href="usage.html" rel="prev">
-    <span>Previous</span><span class="bz-related-pages-title">Usage from Python</span></a><a class="bz-related-pages-next" href="contrib.html" rel="next">
+    <span>Previous</span><span class="bz-related-pages-title">Python Usage</span></a><a class="bz-related-pages-next" href="contrib.html" rel="next">
     <span>Next</span>
-    <span class="bz-related-pages-title">Contributing to FeffDB</span>
+    <span class="bz-related-pages-title">Contributing</span>
   </a></nav>
   
 

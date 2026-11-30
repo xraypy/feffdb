@@ -2,16 +2,16 @@
 <html lang="en" data-content_root="./">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta property="og:title" content="FeffDB: A database of EXAFS calculations" />
+<meta property="og:title" content="FeffDB" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="index.html" />
 <meta property="og:site_name" content="feffdb" />
-<meta property="og:description" content="FeffDB is an SQLite3 database storing selected EXAFS calculations from the Feff program, and a Python library to read, write, and work with this database. The motivation for Feff DB is to provide “..." />
+<meta property="og:description" content="FeffDB is an SQLite3 database storing selected EXAFS calculations from the Feff program, and a Python library to read, write, and work with this database. The main goal for FeffDB is to provide “fi..." />
 <meta property="og:image:width" content="1146" />
 <meta property="og:image:height" content="600" />
-<meta property="og:image" content="_images/social_previews/summary_index_7a50082e.png" />
-<meta property="og:image:alt" content="FeffDB is an SQLite3 database storing selected EXAFS calculations from the Feff program, and a Python library to read, write, and work with this database. The motivation for Feff DB is to provide “..." />
-<meta name="description" content="FeffDB is an SQLite3 database storing selected EXAFS calculations from the Feff program, and a Python library to read, write, and work with this database. The motivation for Feff DB is to provide “..." />
+<meta property="og:image" content="_images/social_previews/summary_index_b3b2bf1d.png" />
+<meta property="og:image:alt" content="FeffDB is an SQLite3 database storing selected EXAFS calculations from the Feff program, and a Python library to read, write, and work with this database. The main goal for FeffDB is to provide “fi..." />
+<meta name="description" content="FeffDB is an SQLite3 database storing selected EXAFS calculations from the Feff program, and a Python library to read, write, and work with this database. The main goal for FeffDB is to provide “fi..." />
 <meta name="twitter:card" content="summary_large_image" />
 <title>FeffDB: Database of Feff EXAFS calculations</title><link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Installation" href="install.html"><script data-cfasync="false">(function(){
     const m = localStorage.getItem("breeze-mode") || "auto";
@@ -93,7 +93,7 @@
       d="M3.75 6.75h16.5M3.75 12H12m-8.25 5.25h12.5"
     />
   </svg>
-</label><ul><li class="toctree-l1"><a class="reference internal" href="install.html">Installation</a></li><li class="toctree-l1"><a class="reference internal" href="usage.html">Usage from Python</a></li><li class="toctree-l1"><a class="reference internal" href="motivation.html">Motivation</a></li><li class="toctree-l1"><a class="reference internal" href="contrib.html">Contributing to FeffDB</a></li><li class="toctree-l1"><a class="reference internal" href="dbschema.html">The FeffDB Database</a></li></ul><div class="bz-dropdown">
+</label><ul><li class="toctree-l1"><a class="reference internal" href="install.html">Installation</a></li><li class="toctree-l1"><a class="reference internal" href="cli.html"><cite>feffdb</cite> CLI</a></li><li class="toctree-l1"><a class="reference internal" href="usage.html">Python Usage</a></li><li class="toctree-l1"><a class="reference internal" href="motivation.html">Motivation</a></li><li class="toctree-l1"><a class="reference internal" href="contrib.html">Contributing</a></li><li class="toctree-l1"><a class="reference internal" href="dbschema.html">Database Schema</a></li><li class="toctree-l1"><a class="reference internal" href="feffinp_convert.html"><cite>feffinp_convert</cite></a></li></ul><div class="bz-dropdown">
     <button aria-haspopup="true" aria-expanded="false">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
         <g
@@ -112,15 +112,16 @@
     <ul role="menu" aria-hidden="true"></ul>
   </div>
 </nav><hr class="bz-header-hr">
-  <div class="bz-content"><main id="bz-main-content"><article class="bz-article-main" role="main"><section id="feffdb-a-database-of-exafs-calculations">
-<h1>FeffDB: A database of EXAFS calculations<a class="headerlink" href="#feffdb-a-database-of-exafs-calculations" title="Link to this heading">#</a></h1>
+  <div class="bz-content"><main id="bz-main-content"><article class="bz-article-main" role="main"><section id="feffdb">
+<h1>FeffDB<a class="headerlink" href="#feffdb" title="Link to this heading">#</a></h1>
 <p>FeffDB is an <a class="reference external" href="https://sqlite.org">SQLite3</a> database storing selected EXAFS calculations
 from the <a class="reference external" href="https://feff.phys.washington.edu/">Feff</a> program, and a Python library to read, write, and
-work with this database.  The motivation for Feff DB is to provide
+work with this database.  The main goal for FeffDB is to provide
 “first-shell EXAFS” calculations for many common ligands or atom pairs
 that these can be browsed and re-used without having to setup and run
-Feff. An important use-case for this is semi-automated analysis of
-EXAFS data.</p>
+Feff.  An important motivations for this work are to make EXAFS
+analysis easier and less time-consuming and to better alllow
+semi-automated analysis of EXAFS data.</p>
 <p>FeffDB is still in active, pre-release development. It is being
 developed by</p>
 <blockquote>
@@ -133,9 +134,9 @@ developed by</p>
 <li><p>Shelly Kelly, Argonne National Laboratory, <a class="reference external" href="https://orcid.org/0000-0001-8996-628X">https://orcid.org/0000-0001-8996-628X</a></p></li>
 </ul>
 </div></blockquote>
-<p>In principe, the database could be used from languages other than
-Python. This is not currently supported here, but we welcome
-discussion of that possibility.</p>
+<p>In principe, the SQLit3 database itself could be used from languages
+other than Python. While this is not currently supported here, we
+welcome discussion of that possibility.</p>
 <p>A note on the name: We mean “FeffDB” to mean “The database (DB) of
 EXAFS calculations that come from the program Feff”.  But “FEFFDB”
 also turns out to be a triple of hexidecimal numbers ((254, 255, 219)
@@ -149,17 +150,31 @@ Glow”.  We like all of these names as synonyms for FeffDB.</p>
 <div class="toctree-wrapper compound">
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="install.html">Installation</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="install.html#prerequisites">Prerequisites</a></li>
+<li class="toctree-l2"><a class="reference internal" href="install.html#python-prerequisites">Python Prerequisites</a></li>
 <li class="toctree-l2"><a class="reference internal" href="install.html#installation-with-pip">Installation with pip</a></li>
 <li class="toctree-l2"><a class="reference internal" href="install.html#development-version">Development Version</a></li>
-<li class="toctree-l2"><a class="reference internal" href="install.html#installation-from-source">Installation from Source</a></li>
+<li class="toctree-l2"><a class="reference internal" href="install.html#installed-scripts">Installed Scripts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="install.html#license">License</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="usage.html">Usage from Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html"><cite>feffdb</cite> CLI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="usage.html">Python Usage</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#database-location">Database location</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#feffdb-functions"><code class="xref py py-mod docutils literal notranslate"><span class="pre">feffdb</span></code> functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#fefffdatabase"><code class="xref py py-class docutils literal notranslate"><span class="pre">FefffDatabase</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#fefffdatabase-methods"><code class="xref py py-class docutils literal notranslate"><span class="pre">FefffDatabase</span></code> methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#example-re-run-feff8">Example: Re-run Feff8</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="motivation.html">Motivation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="contrib.html">Contributing to FeffDB</a></li>
-<li class="toctree-l1"><a class="reference internal" href="dbschema.html">The FeffDB Database</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contrib.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dbschema.html">Database Schema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="feffinp_convert.html"><cite>feffinp_convert</cite></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="feffinp_convert.html#a-worked-example-fcc-cu-feff8-5l-feff6l">A worked example (fcc Cu, Feff8.5L –&gt; Feff6L)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="feffinp_convert.html#options">Options</a></li>
+<li class="toctree-l2"><a class="reference internal" href="feffinp_convert.html#a-note-on-s02">A note on S02</a></li>
+</ul>
+</li>
 </ul>
 </div>
 </section>

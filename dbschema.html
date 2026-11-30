@@ -2,18 +2,18 @@
 <html lang="en" data-content_root="./">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta property="og:title" content="The FeffDB Database" />
+<meta property="og:title" content="Database Schema" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="dbschema.html" />
 <meta property="og:site_name" content="feffdb" />
-<meta property="og:description" content="feffdb is primarily an SQLite3 database. The schema is given in https://github.com/xraypy/feffdb/blob/main/feffdb/schema.py. The initial SQL code shown there: PRAGMA journal_mode=WAL; PRAGMA foreig..." />
+<meta property="og:description" content="feffdb is primarily an SQLite3 database. The schema is given in https://github.com/xraypy/feffdb/blob/main/feffdb/schema.py. The initial SQL code shown there: first sets the database to be in “WAL”..." />
 <meta property="og:image:width" content="1146" />
 <meta property="og:image:height" content="600" />
-<meta property="og:image" content="_images/social_previews/summary_dbschema_aec204e3.png" />
-<meta property="og:image:alt" content="feffdb is primarily an SQLite3 database. The schema is given in https://github.com/xraypy/feffdb/blob/main/feffdb/schema.py. The initial SQL code shown there: PRAGMA journal_mode=WAL; PRAGMA foreig..." />
-<meta name="description" content="feffdb is primarily an SQLite3 database. The schema is given in https://github.com/xraypy/feffdb/blob/main/feffdb/schema.py. The initial SQL code shown there: PRAGMA journal_mode=WAL; PRAGMA foreig..." />
+<meta property="og:image" content="_images/social_previews/summary_dbschema_50055152.png" />
+<meta property="og:image:alt" content="feffdb is primarily an SQLite3 database. The schema is given in https://github.com/xraypy/feffdb/blob/main/feffdb/schema.py. The initial SQL code shown there: first sets the database to be in “WAL”..." />
+<meta name="description" content="feffdb is primarily an SQLite3 database. The schema is given in https://github.com/xraypy/feffdb/blob/main/feffdb/schema.py. The initial SQL code shown there: first sets the database to be in “WAL”..." />
 <meta name="twitter:card" content="summary_large_image" />
-<title>The FeffDB Database - FeffDB: Database of Feff EXAFS calculations</title><link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="prev" title="Contributing to FeffDB" href="contrib.html"><script data-cfasync="false">(function(){
+<title>Database Schema - FeffDB: Database of Feff EXAFS calculations</title><link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="feffinp_convert" href="feffinp_convert.html"><link rel="prev" title="Contributing" href="contrib.html"><script data-cfasync="false">(function(){
     const m = localStorage.getItem("breeze-mode") || "auto";
     const d = document.documentElement.dataset;
     d.mode = m;
@@ -93,7 +93,7 @@
       d="M3.75 6.75h16.5M3.75 12H12m-8.25 5.25h12.5"
     />
   </svg>
-</label><ul><li class="toctree-l1"><a class="reference internal" href="install.html">Installation</a></li><li class="toctree-l1"><a class="reference internal" href="usage.html">Usage from Python</a></li><li class="toctree-l1"><a class="reference internal" href="motivation.html">Motivation</a></li><li class="toctree-l1"><a class="reference internal" href="contrib.html">Contributing to FeffDB</a></li><li class="toctree-l1 current"><a class="current reference internal" href="#">The FeffDB Database</a></li></ul><div class="bz-dropdown">
+</label><ul><li class="toctree-l1"><a class="reference internal" href="install.html">Installation</a></li><li class="toctree-l1"><a class="reference internal" href="cli.html"><cite>feffdb</cite> CLI</a></li><li class="toctree-l1"><a class="reference internal" href="usage.html">Python Usage</a></li><li class="toctree-l1"><a class="reference internal" href="motivation.html">Motivation</a></li><li class="toctree-l1"><a class="reference internal" href="contrib.html">Contributing</a></li><li class="toctree-l1 current"><a class="current reference internal" href="#">Database Schema</a></li><li class="toctree-l1"><a class="reference internal" href="feffinp_convert.html"><cite>feffinp_convert</cite></a></li></ul><div class="bz-dropdown">
     <button aria-haspopup="true" aria-expanded="false">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
         <g
@@ -124,7 +124,7 @@
         </svg>
       </a>
     </li><li class="bz-breadcrumbs-current">
-      <span>The FeffDB Database</span>
+      <span>Database Schema</span>
     </li>
   </ol>
 </nav>
@@ -171,17 +171,17 @@
         </a>
       </li></ul>
   </div>
-</div><section id="the-feffdb-database">
-<span id="database"></span><h1>The FeffDB Database<a class="headerlink" href="#the-feffdb-database" title="Link to this heading">#</a></h1>
+</div><section id="database-schema">
+<span id="database"></span><h1>Database Schema<a class="headerlink" href="#database-schema" title="Link to this heading">#</a></h1>
 <p><cite>feffdb</cite> is primarily an <a class="reference external" href="https://sqlite.org">SQLite3</a> database.  The schema
 is given in
 <a class="reference external" href="https://github.com/xraypy/feffdb/blob/main/feffdb/schema.py">https://github.com/xraypy/feffdb/blob/main/feffdb/schema.py</a>.
 The initial SQL code shown there:</p>
-<blockquote>
-<div><p>PRAGMA journal_mode=WAL;
-PRAGMA foreign_keys=ON;
-PRAGMA page_size=8192;</p>
-</div></blockquote>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">PRAGMA</span> <span class="n">journal_mode</span><span class="o">=</span><span class="n">WAL</span><span class="p">;</span>
+<span class="n">PRAGMA</span> <span class="n">foreign_keys</span><span class="o">=</span><span class="n">ON</span><span class="p">;</span>
+<span class="n">PRAGMA</span> <span class="n">page_size</span><span class="o">=</span><span class="mi">8192</span><span class="p">;</span>
+</pre></div>
+</div>
 <p>first sets the database to be in “WAL” (or “Write-Ahead-Log”) mode.
 This can greatly improve database performance, though it is less
 important when opened in “read only” mode.   Then SQLite is told to
@@ -192,7 +192,8 @@ thought of as tables in a Spreadsheet, where the Columns have (more or
 less) predefined meaning and datatypes, and each Row in the Table
 would be a different data entry.  One main differences between a
 Spreadsheet and a database are that the data in any one Column could
-be very large in a database.  Another main difference is that a Column
+be very large in a database.  Another
+main difference is that a Column
 in one Table could be or “point to” the Column Index in another Table,
 and the SQL language makes it easy and efficient to get data from
 multiple tables that are related with these “pointing Columns” –
@@ -494,7 +495,10 @@ support backward compatibility.</p>
   
   
     <nav class="bz-related-pages" aria-label="Related pages navigation"><a class="bz-related-pages-previous" href="contrib.html" rel="prev">
-    <span>Previous</span><span class="bz-related-pages-title">Contributing to FeffDB</span></a></nav>
+    <span>Previous</span><span class="bz-related-pages-title">Contributing</span></a><a class="bz-related-pages-next" href="feffinp_convert.html" rel="next">
+    <span>Next</span>
+    <span class="bz-related-pages-title"><cite>feffinp_convert</cite></span>
+  </a></nav>
   
 
 </footer></main>

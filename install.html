@@ -6,14 +6,14 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="install.html" />
 <meta property="og:site_name" content="feffdb" />
-<meta property="og:description" content="Prerequisites: The current version of FeffDB is 0.1. This is a pre-release version, last updated in November, 2026. FeffDB requires Python 3.11 or higher. Other required packages and minimum versio..." />
+<meta property="og:description" content="As an SQLite3 database, the latest version of FeffDB is available feffdat.db. See Database Schema for description of the SQLite3 schema used. At this writing, the version of the database is 0.9.0, ..." />
 <meta property="og:image:width" content="1146" />
 <meta property="og:image:height" content="600" />
-<meta property="og:image" content="_images/social_previews/summary_install_e2f5af6e.png" />
-<meta property="og:image:alt" content="Prerequisites: The current version of FeffDB is 0.1. This is a pre-release version, last updated in November, 2026. FeffDB requires Python 3.11 or higher. Other required packages and minimum versio..." />
-<meta name="description" content="Prerequisites: The current version of FeffDB is 0.1. This is a pre-release version, last updated in November, 2026. FeffDB requires Python 3.11 or higher. Other required packages and minimum versio..." />
+<meta property="og:image" content="_images/social_previews/summary_install_f0cd7f9f.png" />
+<meta property="og:image:alt" content="As an SQLite3 database, the latest version of FeffDB is available feffdat.db. See Database Schema for description of the SQLite3 schema used. At this writing, the version of the database is 0.9.0, ..." />
+<meta name="description" content="As an SQLite3 database, the latest version of FeffDB is available feffdat.db. See Database Schema for description of the SQLite3 schema used. At this writing, the version of the database is 0.9.0, ..." />
 <meta name="twitter:card" content="summary_large_image" />
-<title>Installation - FeffDB: Database of Feff EXAFS calculations</title><link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Usage from Python" href="usage.html"><link rel="prev" title="FeffDB: A database of EXAFS calculations" href="index.html"><script data-cfasync="false">(function(){
+<title>Installation - FeffDB: Database of Feff EXAFS calculations</title><link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="feffdb CLI" href="cli.html"><link rel="prev" title="FeffDB" href="index.html"><script data-cfasync="false">(function(){
     const m = localStorage.getItem("breeze-mode") || "auto";
     const d = document.documentElement.dataset;
     d.mode = m;
@@ -93,7 +93,7 @@
       d="M3.75 6.75h16.5M3.75 12H12m-8.25 5.25h12.5"
     />
   </svg>
-</label><ul><li class="toctree-l1 current"><a class="current reference internal" href="#">Installation</a></li><li class="toctree-l1"><a class="reference internal" href="usage.html">Usage from Python</a></li><li class="toctree-l1"><a class="reference internal" href="motivation.html">Motivation</a></li><li class="toctree-l1"><a class="reference internal" href="contrib.html">Contributing to FeffDB</a></li><li class="toctree-l1"><a class="reference internal" href="dbschema.html">The FeffDB Database</a></li></ul><div class="bz-dropdown">
+</label><ul><li class="toctree-l1 current"><a class="current reference internal" href="#">Installation</a></li><li class="toctree-l1"><a class="reference internal" href="cli.html"><cite>feffdb</cite> CLI</a></li><li class="toctree-l1"><a class="reference internal" href="usage.html">Python Usage</a></li><li class="toctree-l1"><a class="reference internal" href="motivation.html">Motivation</a></li><li class="toctree-l1"><a class="reference internal" href="contrib.html">Contributing</a></li><li class="toctree-l1"><a class="reference internal" href="dbschema.html">Database Schema</a></li><li class="toctree-l1"><a class="reference internal" href="feffinp_convert.html"><cite>feffinp_convert</cite></a></li></ul><div class="bz-dropdown">
     <button aria-haspopup="true" aria-expanded="false">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
         <g
@@ -173,14 +173,23 @@
   </div>
 </div><section id="installation">
 <h1>Installation<a class="headerlink" href="#installation" title="Link to this heading">#</a></h1>
-<section id="prerequisites">
-<h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading">#</a></h2>
-<p>The current version of FeffDB is 0.1. This is a pre-release
-version, last updated in November, 2026.</p>
-<p>FeffDB requires Python 3.11 or higher.  Other required packages and
-minimum versions are listed in the <cite>pyproject.toml</cite> file in the source
-code repository.  All of the required dependencies are available from
-<cite>pip</cite> or on <cite>conda</cite> channels.</p>
+<p>As an SQLite3 database, the latest version of FeffDB is available
+<a class="reference external" href="https://github.com/xraypy/feffdb/raw/refs/heads/main/feffdb/feffdat.db">feffdat.db</a>.  See <a class="reference internal" href="dbschema.html#database"><span class="std std-ref">Database Schema</span></a> for description of the SQLite3
+schema used.  At this writing, the version of the database is <cite>0.9.0</cite>,
+marked as “pre-release”.</p>
+<p>Currently, programming suport with FeffDB is provided only for Python.
+If you are using it from another language, contact the project
+maintainers.</p>
+<section id="python-prerequisites">
+<h2>Python Prerequisites<a class="headerlink" href="#python-prerequisites" title="Link to this heading">#</a></h2>
+<p>The current version of FeffDB Python package is 0.1. This is a
+pre-release version, last updated in November, 2026.  It requires
+Python 3.11 or higher.  The FeffDB code is pure Python, with required
+packages and minimum versions listed in the <cite>pyproject.toml</cite> file in
+the source code repository.  The required packages are all readily
+available from PyPI or on <cite>conda</cite> channels such as <cite>conda-forge</cite>.</p>
+<p>While the FeffDB Python project is closely associated with the
+xraylarch suite and package, xraylarch is not a dependency for FeffDB.</p>
 </section>
 <section id="installation-with-pip">
 <h2>Installation with pip<a class="headerlink" href="#installation-with-pip" title="Link to this heading">#</a></h2>
@@ -196,18 +205,28 @@ installed with:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">git</span> <span class="n">clone</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">github</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">xraypy</span><span class="o">/</span><span class="n">feffdb</span><span class="o">.</span><span class="n">git</span>
 </pre></div>
 </div>
-</section>
-<section id="installation-from-source">
-<h2>Installation from Source<a class="headerlink" href="#installation-from-source" title="Link to this heading">#</a></h2>
-<p>FeffDB is a pure python module, so installation on all platforms can use
-the source kit and a standard installation using:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="o">-</span><span class="n">m</span> <span class="n">pip</span> <span class="n">install</span> <span class="o">.</span>
+<p>You can then move into this repository, and install the development version with:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cd</span> <span class="n">feffdb</span>
+<span class="n">python</span> <span class="o">-</span><span class="n">m</span> <span class="n">pip</span> <span class="n">install</span> <span class="o">.</span>
 </pre></div>
 </div>
 </section>
+<section id="installed-scripts">
+<h2>Installed Scripts<a class="headerlink" href="#installed-scripts" title="Link to this heading">#</a></h2>
+<p>On install, 2 execuatable scripts will be installed in your Python
+environment:</p>
+<blockquote>
+<div><ol class="arabic simple">
+<li><p><a class="reference internal" href="cli.html#feffdb-cli"><span class="std std-ref">feffdb CLI</span></a>.  This utility allows you can browse and list
+Feff Paths from the FeffDB.</p></li>
+<li><p><a class="reference internal" href="feffinp_convert.html#feffinp-convert-cli"><span class="std std-ref">feffinp_convert</span></a>.  This utility allows you to convert
+Feff.inp files to work with different versions of Feff.</p></li>
+</ol>
+</div></blockquote>
+</section>
 <section id="license">
-<span id="desktop-shortcut"></span><h2>License<a class="headerlink" href="#license" title="Link to this heading">#</a></h2>
-<p>The source code and documentation for Sitka Source are distributed under the following license:</p>
+<h2>License<a class="headerlink" href="#license" title="Link to this heading">#</a></h2>
+<p>The source code and documentation for FeffDB are distributed under the following license:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">MIT</span> <span class="n">License</span>
 
 <span class="n">Copyright</span> <span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="mi">2026</span> <span class="n">FeffDB</span> <span class="n">development</span> <span class="n">team</span><span class="p">,</span> <span class="n">including</span>
@@ -245,9 +264,9 @@ the source kit and a standard installation using:</p>
   
   
     <nav class="bz-related-pages" aria-label="Related pages navigation"><a class="bz-related-pages-previous" href="index.html" rel="prev">
-    <span>Previous</span><span class="bz-related-pages-title">Home</span></a><a class="bz-related-pages-next" href="usage.html" rel="next">
+    <span>Previous</span><span class="bz-related-pages-title">Home</span></a><a class="bz-related-pages-next" href="cli.html" rel="next">
     <span>Next</span>
-    <span class="bz-related-pages-title">Usage from Python</span>
+    <span class="bz-related-pages-title"><cite>feffdb</cite> CLI</span>
   </a></nav>
   
 
@@ -256,10 +275,10 @@ the source kit and a standard installation using:</p>
   
     <nav class="bz-sidebar-toc" aria-label="Table of contents">
   <p>On this page</p><ul>
-<li><a class="reference internal" href="#prerequisites">Prerequisites</a></li>
+<li><a class="reference internal" href="#python-prerequisites">Python Prerequisites</a></li>
 <li><a class="reference internal" href="#installation-with-pip">Installation with pip</a></li>
 <li><a class="reference internal" href="#development-version">Development Version</a></li>
-<li><a class="reference internal" href="#installation-from-source">Installation from Source</a></li>
+<li><a class="reference internal" href="#installed-scripts">Installed Scripts</a></li>
 <li><a class="reference internal" href="#license">License</a></li>
 </ul></nav>
   

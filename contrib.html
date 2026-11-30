@@ -2,18 +2,18 @@
 <html lang="en" data-content_root="./">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta property="og:title" content="Contributing to FeffDB" />
+<meta property="og:title" content="Contributing" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="contrib.html" />
 <meta property="og:site_name" content="feffdb" />
-<meta property="og:description" content="While feffdb contains several hundred EXAFS Paths for many absorbing atoms, it is not at all complete. Additions are welcome, and" />
+<meta property="og:description" content="While feffdb contains several hundred EXAFS Paths for dozens of absorbing atoms, it is far from complete. We hope users will contribute novel paths relevant to their own projects for the benefit of..." />
 <meta property="og:image:width" content="1146" />
 <meta property="og:image:height" content="600" />
-<meta property="og:image" content="_images/social_previews/summary_contrib_10248583.png" />
-<meta property="og:image:alt" content="While feffdb contains several hundred EXAFS Paths for many absorbing atoms, it is not at all complete. Additions are welcome, and" />
-<meta name="description" content="While feffdb contains several hundred EXAFS Paths for many absorbing atoms, it is not at all complete. Additions are welcome, and" />
+<meta property="og:image" content="_images/social_previews/summary_contrib_0c32a9f4.png" />
+<meta property="og:image:alt" content="While feffdb contains several hundred EXAFS Paths for dozens of absorbing atoms, it is far from complete. We hope users will contribute novel paths relevant to their own projects for the benefit of..." />
+<meta name="description" content="While feffdb contains several hundred EXAFS Paths for dozens of absorbing atoms, it is far from complete. We hope users will contribute novel paths relevant to their own projects for the benefit of..." />
 <meta name="twitter:card" content="summary_large_image" />
-<title>Contributing to FeffDB - FeffDB: Database of Feff EXAFS calculations</title><link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="The FeffDB Database" href="dbschema.html"><link rel="prev" title="Motivation" href="motivation.html"><script data-cfasync="false">(function(){
+<title>Contributing - FeffDB: Database of Feff EXAFS calculations</title><link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Database Schema" href="dbschema.html"><link rel="prev" title="Motivation" href="motivation.html"><script data-cfasync="false">(function(){
     const m = localStorage.getItem("breeze-mode") || "auto";
     const d = document.documentElement.dataset;
     d.mode = m;
@@ -93,7 +93,7 @@
       d="M3.75 6.75h16.5M3.75 12H12m-8.25 5.25h12.5"
     />
   </svg>
-</label><ul><li class="toctree-l1"><a class="reference internal" href="install.html">Installation</a></li><li class="toctree-l1"><a class="reference internal" href="usage.html">Usage from Python</a></li><li class="toctree-l1"><a class="reference internal" href="motivation.html">Motivation</a></li><li class="toctree-l1 current"><a class="current reference internal" href="#">Contributing to FeffDB</a></li><li class="toctree-l1"><a class="reference internal" href="dbschema.html">The FeffDB Database</a></li></ul><div class="bz-dropdown">
+</label><ul><li class="toctree-l1"><a class="reference internal" href="install.html">Installation</a></li><li class="toctree-l1"><a class="reference internal" href="cli.html"><cite>feffdb</cite> CLI</a></li><li class="toctree-l1"><a class="reference internal" href="usage.html">Python Usage</a></li><li class="toctree-l1"><a class="reference internal" href="motivation.html">Motivation</a></li><li class="toctree-l1 current"><a class="current reference internal" href="#">Contributing</a></li><li class="toctree-l1"><a class="reference internal" href="dbschema.html">Database Schema</a></li><li class="toctree-l1"><a class="reference internal" href="feffinp_convert.html"><cite>feffinp_convert</cite></a></li></ul><div class="bz-dropdown">
     <button aria-haspopup="true" aria-expanded="false">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
         <g
@@ -124,7 +124,7 @@
         </svg>
       </a>
     </li><li class="bz-breadcrumbs-current">
-      <span>Contributing to FeffDB</span>
+      <span>Contributing</span>
     </li>
   </ol>
 </nav>
@@ -171,10 +171,12 @@
         </a>
       </li></ul>
   </div>
-</div><section id="contributing-to-feffdb">
-<span id="contributing"></span><h1>Contributing to FeffDB<a class="headerlink" href="#contributing-to-feffdb" title="Link to this heading">#</a></h1>
-<p>While <cite>feffdb</cite> contains several hundred EXAFS Paths for many absorbing
-atoms, it is not at all complete.  Additions are welcome, and</p>
+</div><section id="contributing">
+<span id="id1"></span><h1>Contributing<a class="headerlink" href="#contributing" title="Link to this heading">#</a></h1>
+<p>While <cite>feffdb</cite> contains several hundred EXAFS Paths for dozens of absorbing
+atoms, it is far from complete.  We hope users will contribute novel paths relevant to their own projects for the benefit of the XAFS community. Currently, we ask that those who wish to contribute provide the same files that we include in the database - i.e., the CIF, FEFF input file, and FEFFXXXX.dat paths for a given bond type.
+The FEFF input file will be fed through a parser to extract the FEFF settings (SCF, cluster radius, exchange potential, and version.) The contributed can then be adjusted to be consistent with the rest of the database - since users can regenerate the database from scratch, they can also select the FEFF version that best serves their purposes. For example, though the original database was done in FEFF8.5L, a user may want to use its paths for their project done in FEFF6. The FEFF_version_converter.py script will translate between FEFF versions. Users can then rerun the calculations in the appropriate version.</p>
+<p>FeffDB contributions will be reviewed by an automatic algorithm to check for corrupt, empty, or irrelevant files as well as completeness. If these properties are found to be satisfactory, the algorithm will add these contributions to the database periodically (ideally every couple hours), such that the github repo reflects the most recent version of the database.</p>
 </section>
 
 </article><footer class="bz-article-footer">
@@ -183,7 +185,7 @@ atoms, it is not at all complete.  Additions are welcome, and</p>
     <nav class="bz-related-pages" aria-label="Related pages navigation"><a class="bz-related-pages-previous" href="motivation.html" rel="prev">
     <span>Previous</span><span class="bz-related-pages-title">Motivation</span></a><a class="bz-related-pages-next" href="dbschema.html" rel="next">
     <span>Next</span>
-    <span class="bz-related-pages-title">The FeffDB Database</span>
+    <span class="bz-related-pages-title">Database Schema</span>
   </a></nav>
   
 
