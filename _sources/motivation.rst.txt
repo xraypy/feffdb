@@ -8,39 +8,47 @@ Motivation
 `Feff`_ is a collection of programs for calculating X-ray absorption
 and related spectroscopies.  The code and research that went into the
 physical insight for these calculations originated with the work of
-`John Rehr`_ and his research group.  The work here focuses on some
-of the earliest codes from Rehr's group to calculate EXAFS
-contrubutions for selected photoelectron scattering paths for an
-absorber and scatterer pair.  In fact, the emphasis is on fist-shell
-scattering, or near-neighbor paths which usually dominate the EXAFS
-scattering and can be used in a semi-automated way.
+`John Rehr`_ and his research group.  The work here focuses on some of
+the earliest work from Rehr's group to calculate EXAFS contrubutions
+for selected photoelectron scattering paths for an absorber and
+scatterer pair.  The emphasis here is on fist-shell scattering, or
+near-neighbor paths which usually dominate the EXAFS scattering and
+can be used in a semi-automated way.
+
+When calculating EXAFS, Feff considers the contribuion for each
+*scattering path* taken by the photo-electron, and calculates each of
+these contributions separately.  This allows users to investigate the
+individual contributions and treat EXAFS data as a *Sum of Paths*.
+
+While setting and running a Feff calculation is not too difficult or
+slow, it is still some work, and it is possible to make some bad (or
+even "wrong") choices and end up with a problematic result.  The Feff
+EXAFS caclulation needs to start with a a cluster of atoms
+representing a candidate structure with one atom identifies as the
+"absorber" - the atom absorbing the X-ray, and the X-ray edge or
+core-level electron to be removed.  The atomic cluster does not need
+to be too big (5 to 10 Angstroms is almost always sufficient).  There
+is not any requirement on crystallinity, and simulated structures can
+be used.  But in practice, starting with a crystal structure is an
+easy way to generate an atomic cluster for Feff, and programs and
+libraries such as `larixite`_ and tools in `pymatgen`_ that can help
+generate a Feff input file starting with a crystal structure stored in
+a CIF file.
+
+FeffDB is a collection of such Feff EXAFS calculations, including the
+resulting Feff Data file (say, `feff0001.dat`), the Feff input file
+('Feff.inp'), and the structure CIF file used to generate that Feff
+input file.  Some CIF files may generate multiple unique Feff input
+files.  For some Feff calculations, more than one Path may be stored.
+The current emphasis is on first-shell EXAFS calculations, and the
+expectation is that EXAFS calculations for an absorber-scatterer pair
+(and edge) may not need to be stored if another path as a distance
+within 0.03 Angtroms of existing Path.
 
 
-Feff calclulates EXAFS for each *scattering path* taken by the
-photo-electron. While setting up a calculation is not too difficult,
-and running the Feff program to do the calculation is not too slow, it
-is still some work, and it is possible to make some bad (or even
-"wrong") choices, and end up with a problematic result.  Using the
-calculation results is also not too difficult, but not exactly
-trivial.  Still, in the most general case, a calculation needs to be
-done.
-
-To do the Feff calculation, you need to have a cluster of atoms, and
-identify the absorbing atom and X-ray edge.  The atomic cluster does
-not need to be too big, or generated from a crystal structure, but
-this is an easy way to start, and the expectation for the calculations here.
-
-FeffDB is a collection of Feff EXAFS calculations -- currently, up to five
-single-scattering paths are kept for each bond type. The number of stored files is decided by the variable n_total, which sums the coordination number over the different paths that are so far included. So once n_total >= 16, or once 5 paths have been stored (whichever comes first), the loop that appends feffXXXX.dat path files will stop. (Interpretation is that once the sum of neighbors in the FEFF paths is greater than or equal to 16, we stop adding more FEFF paths to the db.)
-These are the first shell paths: they are taken in the order Feff lists them, out to 1.25 times
-the shortest path length, and paths within 0.03 Ang of the one before are
-skipped, so the five kept paths are not necessarily ``feff0001.dat`` through
-``feff0005.dat``. When possible (and for all current examples), the content
-of the ``feff.inp`` file used for the calculation, and the CIF file used to
-generate that ``feff.inp`` file are also included in the database.
-
-
-The data are stored in a single file (typically called `feffdat.db`)
-that is an SQLite3 database.  This stores data in a number of Tables,
-with columns of fixed name and intended meaning, but many rows, one
-for each entry.
+The data (Feff Data file, Feff input file, and CIF Structure File) are
+all stored in a single SQLite database file, typically called
+`feffdat.db`.  The structure of the database is described in
+:ref:`database`, and the Python library that can be used
+to extract and add data to this database is discussed in
+:ref:`usage`.

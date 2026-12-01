@@ -176,36 +176,45 @@
 <p><a class="reference external" href="https://feff.phys.washington.edu/">Feff</a> is a collection of programs for calculating X-ray absorption
 and related spectroscopies.  The code and research that went into the
 physical insight for these calculations originated with the work of
-<a class="reference external" href="https://en.wikipedia.org/wiki/John_J._Rehr">John Rehr</a> and his research group.  The work here focuses on some
-of the earliest codes from Rehr’s group to calculate EXAFS
-contrubutions for selected photoelectron scattering paths for an
-absorber and scatterer pair.  In fact, the emphasis is on fist-shell
-scattering, or near-neighbor paths which usually dominate the EXAFS
-scattering and can be used in a semi-automated way.</p>
-<p>Feff calclulates EXAFS for each <em>scattering path</em> taken by the
-photo-electron. While setting up a calculation is not too difficult,
-and running the Feff program to do the calculation is not too slow, it
-is still some work, and it is possible to make some bad (or even
-“wrong”) choices, and end up with a problematic result.  Using the
-calculation results is also not too difficult, but not exactly
-trivial.  Still, in the most general case, a calculation needs to be
-done.</p>
-<p>To do the Feff calculation, you need to have a cluster of atoms, and
-identify the absorbing atom and X-ray edge.  The atomic cluster does
-not need to be too big, or generated from a crystal structure, but
-this is an easy way to start, and the expectation for the calculations here.</p>
-<p>FeffDB is a collection of Feff EXAFS calculations – currently, up to five
-single-scattering paths are kept for each bond type. The number of stored files is decided by the variable n_total, which sums the coordination number over the different paths that are so far included. So once n_total &gt;= 16, or once 5 paths have been stored (whichever comes first), the loop that appends feffXXXX.dat path files will stop. (Interpretation is that once the sum of neighbors in the FEFF paths is greater than or equal to 16, we stop adding more FEFF paths to the db.)
-These are the first shell paths: they are taken in the order Feff lists them, out to 1.25 times
-the shortest path length, and paths within 0.03 Ang of the one before are
-skipped, so the five kept paths are not necessarily <code class="docutils literal notranslate"><span class="pre">feff0001.dat</span></code> through
-<code class="docutils literal notranslate"><span class="pre">feff0005.dat</span></code>. When possible (and for all current examples), the content
-of the <code class="docutils literal notranslate"><span class="pre">feff.inp</span></code> file used for the calculation, and the CIF file used to
-generate that <code class="docutils literal notranslate"><span class="pre">feff.inp</span></code> file are also included in the database.</p>
-<p>The data are stored in a single file (typically called <cite>feffdat.db</cite>)
-that is an SQLite3 database.  This stores data in a number of Tables,
-with columns of fixed name and intended meaning, but many rows, one
-for each entry.</p>
+<a class="reference external" href="https://en.wikipedia.org/wiki/John_J._Rehr">John Rehr</a> and his research group.  The work here focuses on some of
+the earliest work from Rehr’s group to calculate EXAFS contrubutions
+for selected photoelectron scattering paths for an absorber and
+scatterer pair.  The emphasis here is on fist-shell scattering, or
+near-neighbor paths which usually dominate the EXAFS scattering and
+can be used in a semi-automated way.</p>
+<p>When calculating EXAFS, Feff considers the contribuion for each
+<em>scattering path</em> taken by the photo-electron, and calculates each of
+these contributions separately.  This allows users to investigate the
+individual contributions and treat EXAFS data as a <em>Sum of Paths</em>.</p>
+<p>While setting and running a Feff calculation is not too difficult or
+slow, it is still some work, and it is possible to make some bad (or
+even “wrong”) choices and end up with a problematic result.  The Feff
+EXAFS caclulation needs to start with a a cluster of atoms
+representing a candidate structure with one atom identifies as the
+“absorber” - the atom absorbing the X-ray, and the X-ray edge or
+core-level electron to be removed.  The atomic cluster does not need
+to be too big (5 to 10 Angstroms is almost always sufficient).  There
+is not any requirement on crystallinity, and simulated structures can
+be used.  But in practice, starting with a crystal structure is an
+easy way to generate an atomic cluster for Feff, and programs and
+libraries such as <a class="reference external" href="https://larixte.seescience.org/">larixite</a> and tools in <a class="reference external" href="https://pymatgen.org/">pymatgen</a> that can help
+generate a Feff input file starting with a crystal structure stored in
+a CIF file.</p>
+<p>FeffDB is a collection of such Feff EXAFS calculations, including the
+resulting Feff Data file (say, <cite>feff0001.dat</cite>), the Feff input file
+(‘Feff.inp’), and the structure CIF file used to generate that Feff
+input file.  Some CIF files may generate multiple unique Feff input
+files.  For some Feff calculations, more than one Path may be stored.
+The current emphasis is on first-shell EXAFS calculations, and the
+expectation is that EXAFS calculations for an absorber-scatterer pair
+(and edge) may not need to be stored if another path as a distance
+within 0.03 Angtroms of existing Path.</p>
+<p>The data (Feff Data file, Feff input file, and CIF Structure File) are
+all stored in a single SQLite database file, typically called
+<cite>feffdat.db</cite>.  The structure of the database is described in
+<a class="reference internal" href="dbschema.html#database"><span class="std std-ref">Database Schema</span></a>, and the Python library that can be used
+to extract and add data to this database is discussed in
+<a class="reference internal" href="usage.html#usage"><span class="std std-ref">Python Usage</span></a>.</p>
 </section>
 
 </article><footer class="bz-article-footer">
@@ -249,5 +258,5 @@ for each entry.</p>
   <label class="bz-overlay bz-overlay-primary" for="bz-sidebar-primary"></label>
   <label class="bz-overlay bz-overlay-secondary" for="bz-sidebar-secondary"></label>
   <input type="checkbox" name="bz-sidebar-primary" id="bz-sidebar-primary" aria-label="Toggle section navigation">
-  <input type="checkbox" name="bz-sidebar-secondary" id="bz-sidebar-secondary" aria-label="Toggle table of contents"><script src="_static/documentation_options.js?v=2709fde1"></script><script src="_static/doctools.js?v=fd6eb6e6"></script><script src="_static/sphinx_highlight.js?v=6ffebe34"></script><script src="_static/clipboard.min.js?v=a7894cd8"></script><script src="_static/copybutton.js?v=f281be69"></script><script src="_static/design-tabs.js?v=f930bc37"></script><script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script></body>
+  <input type="checkbox" name="bz-sidebar-secondary" id="bz-sidebar-secondary" aria-label="Toggle table of contents"><script src="_static/documentation_options.js?v=10f1778b"></script><script src="_static/doctools.js?v=fd6eb6e6"></script><script src="_static/sphinx_highlight.js?v=6ffebe34"></script><script src="_static/clipboard.min.js?v=a7894cd8"></script><script src="_static/copybutton.js?v=f281be69"></script><script src="_static/design-tabs.js?v=f930bc37"></script><script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script></body>
 </html>
